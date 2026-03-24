@@ -1,0 +1,23 @@
+# Environment
+.env
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Data and models
+chroma_store/
+logs/
+models/
+data/sample_docs/
+
+# Docker
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db

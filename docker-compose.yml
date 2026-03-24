@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+
+  # ── FastAPI Backend ──
+  api:
+    build: .
+    container_name: researchmind-api
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./chroma_store:/app/chroma_store
+      - ./logs:/app/logs
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - chromadb
+    networks:
+      - researchmind-network
+
+  # ── Streamlit UI ──
+  ui:
+    build: .
+    container_name: researchmind-ui
+    ports:
+      - "8501:8501"
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    command: streamlit run ui/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+    depends_on:
+      - api
+    networks:
+      - researchmind-network
+
+  # ── ChromaDB ──
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: researchmind-chromadb
+    ports:
+      - "8002:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    networks:
+      - researchmind-network
+
+volumes:
+  chroma_data:
+
+networks:
+  researchmind-network:
+    driver: bridge
