@@ -123,7 +123,7 @@ researchmind-ai/
 
 ## Demo
 
-[Add your LinkedIn video link here]
+(https://www.linkedin.com/posts/sharad-patel-_generativeai-langchain-langgraph-ugcPost-7442091824321773569-Fyft?utm_source=share&utm_medium=member_desktop&rcm=ACoAACvA-AABVpO5kwCnDY9uhR6ryBsJfKofxKY)
 
 ## Author
 
